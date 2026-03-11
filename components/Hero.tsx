@@ -9,6 +9,7 @@ const titles = [
 
 const Hero = () => {
   const [titleIndex, setTitleIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
 
   return <div>Hero</div>;
 };
