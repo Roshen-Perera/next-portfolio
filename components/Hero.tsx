@@ -12,6 +12,30 @@ const Hero = () => {
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
+  useEffect(() => {
+    const current = titles[titleIndex];
+    const timeout = setTimeout(
+      () => {
+        if (!isDeleting) {
+          if (charIndex < current.length) {
+            setCharIndex((c) => c + 1);
+          } else {
+            setTimeout(() => setIsDeleting(true), 1500);
+          }
+        } else {
+          if (charIndex > 0) {
+            setCharIndex((c) => c - 1);
+          } else {
+            setIsDeleting(false);
+            setTitleIndex((i) => (i + 1) % titles.length);
+          }
+        }
+      },
+      isDeleting ? 40 : 80,
+    );
+    return () => clearTimeout(timeout);
+  }, [charIndex, isDeleting, titleIndex]);
+
   return <div>Hero</div>;
 };
 
