@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 const titles = [
   "AI Engineer",
@@ -8,6 +8,8 @@ const titles = [
 ];
 
 const Hero = () => {
+  const [titleIndex, setTitleIndex] = useState(0);
+
   return <div>Hero</div>;
 };
 
