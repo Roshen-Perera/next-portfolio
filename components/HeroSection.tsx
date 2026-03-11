@@ -8,7 +8,9 @@ const titles = [
 ];
 
 const HeroSection = () => {
-    const [titleIndex, setTitleIndex] = useState(0);
+  const [titleIndex, setTitleIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+
   return <div>HeroSection</div>;
 };
 
