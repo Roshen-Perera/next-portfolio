@@ -2,36 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+/* -------------------- Fonts -------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* -------------------- CSS Variables & Themes -------------------- */
 @layer base {
     :root {
+        color-scheme: light;
+
         --background: 0 0% 4%;
         --foreground: 0 0% 95%;
-
         --card: 0 0% 7%;
         --card-foreground: 0 0% 95%;
-
         --popover: 0 0% 7%;
         --popover-foreground: 0 0% 95%;
-
         --primary: 200 100% 50%;
         --primary-foreground: 0 0% 4%;
-
         --secondary: 270 100% 65%;
         --secondary-foreground: 0 0% 95%;
-
         --muted: 0 0% 12%;
         --muted-foreground: 0 0% 55%;
-
         --accent: 180 100% 50%;
         --accent-foreground: 0 0% 4%;
-
         --destructive: 0 84% 60%;
         --destructive-foreground: 0 0% 95%;
-
         --border: 0 0% 14%;
         --input: 0 0% 14%;
         --ring: 200 100% 50%;
-
         --radius: 0.5rem;
 
         --neon-blue: 200 100% 50%;
@@ -49,37 +46,37 @@
         --sidebar-ring: 200 100% 50%;
     }
 
-    .light,
-    [data-theme="light"] {
+    /* Dark Theme */
+    .dark,
+    [data-theme="dark"] {
+        color-scheme: dark;
+
         --background: 0 0% 98%;
         --foreground: 0 0% 8%;
-
         --card: 0 0% 100%;
         --card-foreground: 0 0% 8%;
-
         --popover: 0 0% 100%;
         --popover-foreground: 0 0% 8%;
-
         --primary: 200 100% 42%;
         --primary-foreground: 0 0% 100%;
-
         --secondary: 270 80% 55%;
         --secondary-foreground: 0 0% 100%;
-
         --muted: 0 0% 92%;
         --muted-foreground: 0 0% 40%;
-
         --accent: 180 80% 40%;
         --accent-foreground: 0 0% 100%;
-
         --border: 0 0% 85%;
         --input: 0 0% 85%;
         --ring: 200 100% 42%;
     }
 }
 
+/* -------------------- Base Styles -------------------- */
 @layer base {
-    * {
+
+    *,
+    *::before,
+    *::after {
         border-color: hsl(var(--border));
     }
 
@@ -88,6 +85,7 @@
     }
 
     body {
+        @apply min-h-screen transition-colors duration-300;
         background-color: hsl(var(--background));
         color: hsl(var(--foreground));
         font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
@@ -96,55 +94,92 @@
     }
 }
 
+/* -------------------- Utilities -------------------- */
 @layer utilities {
+
+    /* Neon Text Glows */
     .text-glow-blue {
-        text-shadow: 0 0 20px hsl(200 100% 50% / 0.6), 0 0 40px hsl(200 100% 50% / 0.3);
+        text-shadow: 0 0 20px hsl(var(--neon-blue) / 0.6), 0 0 40px hsl(var(--neon-blue) / 0.3);
     }
 
     .text-glow-cyan {
-        text-shadow: 0 0 20px hsl(180 100% 50% / 0.6), 0 0 40px hsl(180 100% 50% / 0.3);
+        text-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.6), 0 0 40px hsl(var(--neon-cyan) / 0.3);
     }
 
     .text-glow-violet {
-        text-shadow: 0 0 20px hsl(270 100% 65% / 0.6), 0 0 40px hsl(270 100% 65% / 0.3);
+        text-shadow: 0 0 20px hsl(var(--neon-violet) / 0.6), 0 0 40px hsl(var(--neon-violet) / 0.3);
     }
 
+    /* Neon Box Glows */
     .box-glow-blue {
-        box-shadow: 0 0 15px hsl(200 100% 50% / 0.3), 0 0 30px hsl(200 100% 50% / 0.15);
+        box-shadow: 0 0 15px hsl(var(--neon-blue) / 0.3), 0 0 30px hsl(var(--neon-blue) / 0.15);
     }
 
     .box-glow-cyan {
-        box-shadow: 0 0 15px hsl(180 100% 50% / 0.3), 0 0 30px hsl(180 100% 50% / 0.15);
+        box-shadow: 0 0 15px hsl(var(--neon-cyan) / 0.3), 0 0 30px hsl(var(--neon-cyan) / 0.15);
     }
 
     .box-glow-violet {
-        box-shadow: 0 0 15px hsl(270 100% 65% / 0.3), 0 0 30px hsl(270 100% 65% / 0.15);
+        box-shadow: 0 0 15px hsl(var(--neon-violet) / 0.3), 0 0 30px hsl(var(--neon-violet) / 0.15);
     }
 
+    /* Neon Borders */
     .neon-border {
-        border: 1px solid hsl(200 100% 50% / 0.3);
+        border: 1px solid hsl(var(--neon-blue) / 0.3);
+        transition: border-color 0.3s;
     }
 
+    /* Gradient Text */
     .gradient-text {
-        background-image: linear-gradient(135deg, hsl(200 100% 50%), hsl(180 100% 50%), hsl(270 100% 65%));
-        background-clip: text;
-        -webkit-background-clip: text;
-        color: transparent;
-        -webkit-text-fill-color: transparent;
+        @apply bg-clip-text text-transparent;
+        background-image: linear-gradient(135deg, hsl(var(--neon-blue)), hsl(var(--neon-cyan)), hsl(var(--neon-violet)));
+        background-size: 200% 200%;
+        animation: gradient-slide 5s infinite linear;
     }
 
+    /* Glass Cards */
     .glass-card {
         background-color: hsl(var(--card) / 0.5);
         backdrop-filter: blur(24px);
         -webkit-backdrop-filter: blur(24px);
-        border: 1px solid hsl(200 100% 50% / 0.3);
-        border-radius: 0.5rem;
+        border: 1px solid hsl(var(--neon-blue) / 0.3);
+        border-radius: var(--radius);
+        @apply p-4 md:p-6 transition-shadow duration-300;
     }
 
+    /* Grid Overlay */
     .grid-overlay {
         background-image:
-            linear-gradient(hsl(200 100% 50% / 0.03) 1px, transparent 1px),
-            linear-gradient(90deg, hsl(200 100% 50% / 0.03) 1px, transparent 1px);
+            linear-gradient(hsl(var(--neon-blue) / 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, hsl(var(--neon-blue) / 0.03) 1px, transparent 1px);
         background-size: 60px 60px;
+        z-index: -1;
+    }
+
+    /* -------------------- Animations -------------------- */
+    @keyframes gradient-slide {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        100% {
+            background-position: 100% 50%;
+        }
+    }
+
+    /* -------------------- Responsive Adjustments -------------------- */
+    @media (max-width: 640px) {
+
+        .text-glow-blue,
+        .text-glow-cyan,
+        .text-glow-violet {
+            text-shadow: 0 0 10px hsl(var(--neon-blue) / 0.4);
+        }
+
+        .box-glow-blue,
+        .box-glow-cyan,
+        .box-glow-violet {
+            box-shadow: 0 0 10px hsl(var(--neon-blue) / 0.2);
+        }
     }
 }
