@@ -25,8 +25,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="light"
-      data-theme="light"
+      className="dark"
+      data-theme="dark"
       suppressHydrationWarning
     >
       <body
