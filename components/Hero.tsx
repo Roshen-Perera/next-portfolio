@@ -66,7 +66,7 @@ const Hero = () => {
               <span className="text-xl sm:text-2xl font-light text-muted-foreground">
                 {titles[titleIndex].slice(0, charIndex)}
               </span>
-              <span className="w-[2px] h-6 bg-primary ml-1 animate-pulse-glow" />
+              <span className="w-0.5 h-6 bg-primary ml-1 animate-pulse-glow" />
             </div>
           </SectionReveal>
 
