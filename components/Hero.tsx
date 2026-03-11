@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import SectionReveal from "./SectionReveal";
+import { motion } from "framer-motion";
 
 const titles = [
   "AI Engineer",
